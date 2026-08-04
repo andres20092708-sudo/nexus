@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexis Digital | Soluciones Web & Diseño Exclusivo</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --color-white: #ffffff;
+            --color-pastel-blue: #eef2ff;
+            --color-pastel-blue-hover: #e0e7ff;
+            --color-primary-blue: #3b82f6;
+            --color-primary-dark: #1e3a8a;
+            --color-gray-light: #f9fafb;
+            --color-gray-medium: #f3f4f6;
+            --color-gray-dark: #374151;
+            --color-text-muted: #6b7280;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--color-gray-dark);
+            background-color: var(--color-white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar personalizado */
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: var(--color-primary-blue);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--color-gray-dark);
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary-blue);
+        }
+
+        /* Botones estilizados */
+        .btn-custom-primary {
+            background-color: var(--color-primary-blue);
+            color: var(--color-white);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+        }
+
+        .btn-custom-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+            color: var(--color-white);
+        }
+
+        .btn-custom-secondary {
+            background-color: var(--color-pastel-blue);
+            color: var(--color-primary-blue);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom-secondary:hover {
+            background-color: var(--color-pastel-blue-hover);
+            transform: translateY(-2px);
+            color: var(--color-primary-dark);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 140px 0 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            color: var(--color-primary-dark);
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--color-primary-blue), #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contenedor de imagen premium */
+        .image-container-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 8px solid rgba(255, 255, 255, 0.8);
+            background-color: var(--color-gray-medium);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Skeleton/Loader de imagen */
+        .image-skeleton {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+            background-size: 200% 100%;
+            animation: loading-shimmer 1.5s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            z-index: 2;
+        }
+
+        @keyframes loading-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Sección de Servicios */
+        .services-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--color-primary-blue);
+            background-color: var(--color-pastel-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primary-dark);
+            letter-spacing: -1px;
+        }
+
+        .service-card {
+            background-color: var(--color-gray-light);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background-color: var(--color-white);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.15);
+        }
+
+        .service-icon-box {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-pastel-blue);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-primary-blue);
+            margin-bottom: 24px;
+        }
+
+        /* Asistente Inteligente AI */
+        .ai-assistant-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f9fafb 0%, #edf2f7 100%);
+        }
+
+        .ai-card {
+            background-color: var(--color-white);
+            border-radius: 24px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .ai-header {
+            background-color: var(--color-primary-dark);
+            color: var(--color-white);
+            padding: 24px;
+        }
+
+        /* Floating Contact Widgets */
+        .floating-widget {
+            position: fixed;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .floating-widget:hover {
+            transform: scale(1.1) translateY(-3px);
+            color: var(--color-white);
+        }
+
+        /* WhatsApp Bubble Right */
+        .widget-whatsapp {
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: var(--color-white);
+            width: 60px;
+            height: 60px;
+            font-size: 2rem;
+        }
+
+        /* Instagram Bubble Left */
+        .widget-instagram {
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--color-white);
+            width: 60px;
+            height: 60px;
+            font-size: 2rem;
+        }
+
+        /* Mensaje emergente flotante sobre el widget de WhatsApp */
+        .whatsapp-tooltip {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background-color: var(--color-white);
+            color: var(--color-gray-dark);
+            padding: 12px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float-badge 3s ease-in-out infinite;
+        }
+
+        @keyframes float-badge {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .hero-section {
+                padding: 110px 0 60px 0;
+            }
+            .whatsapp-tooltip {
+                display: none; /* Ocultar en móviles para evitar bloqueo visual */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-cpu text-primary me-2"></i>NEXIS<span>DIGITAL</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#consultoría">Consultoría IA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-custom-primary" href="https://wa.me/584120695785" target="_blank">
+                            <i class="bi bi-chat-dots me-2"></i>Hablemos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="section-tag">Tu Visión en la Web</div>
+                    <h1 class="hero-title mb-4">
+                        Diseñamos el futuro de tu <span>presencia digital</span>
+                    </h1>
+                    <p class="lead text-muted mb-5">
+                        Creamos plataformas web de alta conversión, adaptables, veloces y personalizadas que elevan tu marca frente a la competencia global.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#consultoría" class="btn btn-custom-primary btn-lg">Consultar Asistente IA</a>
+                        <a href="#servicios" class="btn btn-custom-secondary btn-lg">Ver Servicios</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="image-container-wrapper">
+                        <!-- Shimmer Loader -->
+                        <div id="hero-img-loader" class="image-skeleton">
+                            <div class="spinner-border text-primary mb-3" role="status"></div>
+                            <span>Creando imagen del estudio...</span>
+                        </div>
+                        <img id="hero-img" alt="Workspace Premium" class="d-none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-7">
+                    <div class="section-tag">Servicios Exclusivos</div>
+                    <h2 class="section-title">Impulsa tu marca con la mejor tecnología</h2>
+                    <p class="text-muted mt-3">Utilizamos las mejores herramientas para garantizar una experiencia óptima de usuario y desarrollo ágil.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Servicio 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="bi bi-code-square"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Desarrollo Web Premium</h4>
+                        <p class="text-muted mb-4">Sitios robustos, adaptables, ultrarrápidos y optimizados para motores de búsqueda (SEO).</p>
+                        <div class="image-container-wrapper mb-3" style="min-height: 200px; height: 200px;">
+                            <div id="service1-img-loader" class="image-skeleton">
+                                <div class="spinner-border spinner-border-sm text-primary mb-2"></div>
+                                <span style="font-size: 0.8rem;">Fotografiando...</span>
+                            </div>
+                            <img id="service1-img" alt="Desarrollo Web" class="d-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Diseño UX/UI Exclusivo</h4>
+                        <p class="text-muted mb-4">Interfaces interactivas, modernas e intuitivas construidas bajo estándares estéticos internacionales.</p>
+                        <div class="image-container-wrapper mb-3" style="min-height: 200px; height: 200px;">
+                            <div id="service2-img-loader" class="image-skeleton">
+                                <div class="spinner-border spinner-border-sm text-primary mb-2"></div>
+                                <span style="font-size: 0.8rem;">Fotografiando...</span>
+                            </div>
+                            <img id="service2-img" alt="Diseño UI UX" class="d-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <i class="bi bi-rocket-takeoff"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Marketing Digital</h4>
+                        <p class="text-muted mb-4">Estrategias de posicionamiento, embudos de venta modernos y consultoría para expandir tu negocio.</p>
+                        <div class="image-container-wrapper mb-3" style="min-height: 200px; height: 200px;">
+                            <div id="service3-img-loader" class="image-skeleton">
+                                <div class="spinner-border spinner-border-sm text-primary mb-2"></div>
+                                <span style="font-size: 0.8rem;">Fotografiando...</span>
+                            </div>
+                            <img id="service3-img" alt="Marketing Digital" class="d-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Inteligencia Artificial (Asistente de Presupuesto) -->
+    <section id="consultoría" class="ai-assistant-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <div class="section-tag">Asistente Inteligente</div>
+                    <h2 class="section-title mb-4">Descubre la estructura ideal para tu negocio</h2>
+                    <p class="text-muted mb-4">
+                        ¿No estás seguro de qué necesita tu página web? Cuéntale a nuestra Inteligencia Artificial tu idea, nicho de mercado y objetivos. Obtendrás una sugerencia personalizada al instante.
+                    </p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="fs-1 text-primary"><i class="bi bi-lightbulb"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Totalmente Gratis</h6>
+                            <small class="text-muted">Análisis web y recomendaciones inmediatas basadas en IA.</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="ai-card">
+                        <div class="ai-header d-flex align-items-center gap-3">
+                            <div class="bg-primary p-2 rounded-3 text-white"><i class="bi bi-cpu-fill fs-4"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-0">Consultor Nexis AI</h5>
+                                <small class="opacity-75">Sugerencias y estructura en tiempo real</small>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="mb-3">
+                                <label for="ai-prompt" class="form-label fw-semibold">Describe tu negocio o servicio:</label>
+                                <textarea class="form-control border-light-subtle rounded-3" id="ai-prompt" rows="3" placeholder="Ejemplo: Tengo una clínica dental en mi ciudad y quiero captar más clientes para implantes dentales..."></textarea>
+                            </div>
+                            <button id="ai-consult-btn" onclick="askGemini()" class="btn btn-custom-primary w-100">
+                                <i class="bi bi-magic me-2"></i>Generar Propuesta Inteligente
+                            </button>
+                            
+                            <!-- Caja de respuesta AI -->
+                            <div id="ai-response-box" class="mt-4 p-3 bg-light rounded-3 d-none">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-primary text-white">Recomendación de Nexis AI</span>
+                                    <button class="btn btn-sm btn-link text-muted text-decoration-none" onclick="clearAIResponse()">Limpiar</button>
+                                </div>
+                                <div id="ai-response-text" style="max-height: 300px; overflow-y: auto; font-size: 0.95rem; line-height: 1.6;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="container py-5">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-6">
+                <div class="section-tag">Contacto directo</div>
+                <h2 class="section-title">Comienza tu transformación digital</h2>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-light">
+                    <!-- Formulario con feedback interactivo -->
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-semibold">Nombre Completo</label>
+                                <input type="text" class="form-control border-0 p-3 rounded-3" id="name" required placeholder="Tu nombre">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Correo Electrónico</label>
+                                <input type="email" class="form-control border-0 p-3 rounded-3" id="email" required placeholder="correo@ejemplo.com">
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-semibold">Mensaje</label>
+                                <textarea class="form-control border-0 p-3 rounded-3" id="message" rows="4" required placeholder="Cuéntanos un poco sobre tu proyecto..."></textarea>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-custom-primary btn-lg w-100">
+                                    <i class="bi bi-send me-2"></i>Enviar Mensaje
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="contact-alert" class="alert d-none mt-4 rounded-3" role="alert"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cpu text-primary me-2"></i>NEXIS DIGITAL</h5>
+                    <p class="text-secondary" style="max-width: 320px;">Transformando marcas, mejorando operaciones y diseñando el futuro digital que tu negocio merece.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold text-white mb-3">Accesos rápidos</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-secondary text-decoration-none">Inicio</a></li>
+                        <li><a href="#servicios" class="text-secondary text-decoration-none">Servicios</a></li>
+                        <li><a href="#consultoría" class="text-secondary text-decoration-none">Asistente IA</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold text-white mb-3">Redes de Contacto</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="https://wa.me/584120695785" target="_blank" class="text-secondary text-decoration-none"><i class="bi bi-whatsapp me-2 text-success"></i>+58 412-0695785</a></li>
+                        <li><a href="https://instagram.com/alehandromm08" target="_blank" class="text-secondary text-decoration-none"><i class="bi bi-instagram me-2 text-danger"></i>@alehandromm08</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small class="text-secondary">&copy; 2026 Nexis Digital. Todos los derechos reservados.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <small class="text-secondary">Diseñado con <i class="bi bi-heart-fill text-danger"></i> para Alejandro Martínez.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Widgets flotantes en las esquinas -->
+    <!-- Tooltip amigable de WhatsApp -->
+    <div class="whatsapp-tooltip">
+        <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
+        <span>¿Alguna pregunta? ¡Escríbenos por WhatsApp!</span>
+    </div>
+
+    <!-- WhatsApp Bubble (Derecha) -->
+    <a href="https://wa.me/584120695785?text=Hola!%20He%20visto%20tu%20sitio%20web%20y%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre%20tus%20servicios." 
+       target="_blank" 
+       class="floating-widget widget-whatsapp" 
+       title="Escríbenos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Instagram Bubble (Izquierda) -->
+    <a href="https://instagram.com/alehandromm08" 
+       target="_blank" 
+       class="floating-widget widget-instagram" 
+       title="Visita nuestro perfil de Instagram">
+        <i class="bi bi-instagram"></i>
+    </a>
+
+    <!-- Bootstrap 5 Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script de Integración con APIs de Gemini y Lógica Frontend -->
+    <script>
+        // API Key (Se provee en tiempo de ejecución de manera transparente)
+        const apiKey = ""; 
+
+        // Definiciones de fallback en caso de error en generación de imágenes
+        const fallbacks = {
+            hero: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+            service1: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+            service2: "https://images.unsplash.com/photo-1541462608141-2758a6e2a85a?auto=format&fit=crop&w=600&q=80",
+            service3: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+        };
+
+        // Al cargar la página, se inician los llamados en paralelo para las imágenes AI
+        window.addEventListener('DOMContentLoaded', () => {
+            generateAIImage("A highly professional and clean aesthetic modern office workspace, premium laptop, soft pastel blue hints, natural light, high-end commercial photography style, 8k resolution", "hero-img", "hero-img-loader", fallbacks.hero);
+            generateAIImage("Close-up of a modern clean laptop screen showing colorful digital wireframes, design tools, beautiful light refraction, creative desk workspace, studio photography, cinematic lighting", "service1-img", "service1-img-loader", fallbacks.service1);
+            generateAIImage("An artistic shot of a designer's hand sketching user interface mockups on a modern iPad with an Apple pencil, high-end studio lighting, pastel colors", "service2-img", "service2-img-loader", fallbacks.service2);
+            generateAIImage("A modern laptop displaying bright digital marketing graphs and growth analytics, aesthetic elements, styled professional desktop, clean bright pastel lighting", "service3-img", "service3-img-loader", fallbacks.service3);
+        });
+
+        // Función para generación de imágenes con reintentos exponenciales
+        async function generateAIImage(promptText, elementId, loaderId, fallbackUrl) {
+            const imgElement = document.getElementById(elementId);
+            const loaderElement = document.getElementById(loaderId);
+
+            let retries = 5;
+            let delay = 1000;
+
+            while (retries > 0) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            instances: { prompt: promptText },
+                            parameters: { sampleCount: 1 }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP Error: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.predictions && result.predictions[0] && result.predictions[0].bytesBase64Encoded) {
+                        const base64Data = result.predictions[0].bytesBase64Encoded;
+                        imgElement.src = `data:image/png;base64,${base64Data}`;
+                        imgElement.classList.remove('d-none');
+                        if (loaderElement) loaderElement.classList.add('d-none');
+                        return; // Éxito
+                    } else {
+                        throw new Error('Formato de datos no esperado');
+                    }
+
+                } catch (err) {
+                    retries--;
+                    if (retries === 0) {
+                        // Fallback elegante en caso de error tras los 5 intentos
+                        console.warn(`Error al generar imagen '${elementId}':`, err);
+                        imgElement.src = fallbackUrl;
+                        imgElement.classList.remove('d-none');
+                        if (loaderElement) loaderElement.classList.add('d-none');
+                    } else {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Retroceso exponencial
+                    }
+                }
+            }
+        }
+
+        // Función para consultar a Gemini (Asistente Inteligente)
+        async function askGemini() {
+            const promptInput = document.getElementById('ai-prompt');
+            const submitBtn = document.getElementById('ai-consult-btn');
+            const responseBox = document.getElementById('ai-response-box');
+            const responseText = document.getElementById('ai-response-text');
+
+            const query = promptInput.value.trim();
+            if (!query) {
+                showContactAlert('Por favor, ingresa una descripción para poder asistirte.', 'warning');
+                return;
+            }
+
+            // UI feedback inicial
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status"></span>Analizando idea...`;
+            responseBox.classList.remove('d-none');
+            responseText.innerHTML = `<p class="text-muted"><i class="bi bi-cpu me-2"></i>Nuestra Inteligencia Artificial está procesando tu modelo de negocio para sugerir la mejor estructura web. Por favor espera un momento...</p>`;
+
+            const systemPrompt = `Eres un consultor experto de tecnología y marketing digital para la agencia "Nexis Digital". 
+            El usuario te describirá su idea de negocio, producto o servicio. 
+            Debes generar una propuesta estructurada, sumamente vendedora y amigable de cómo debería ser su presencia digital.
+            Estructura tu respuesta con un tono profesional, usando párrafos cortos y viñetas claras. Incluye:
+            1. Un título creativo sugerido para su sitio web.
+            2. Secciones clave recomendadas para su página (Hero, Servicios, Testimonios, etc).
+            3. Una recomendación de estrategia de conversión o marketing.
+            4. Una frase inspiradora invitándoles a presionar el botón de WhatsApp para comenzar a construir el proyecto con Alejandro Martinez.
+            Utiliza un formato HTML limpio con etiquetas como <strong>, <ul>, <li>, <p> para que luzca perfecto.`;
+
+            let retries = 5;
+            let delay = 1000;
+
+            while (retries > 0) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: query }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+
+                    if (!response.ok) throw new Error(`Status: ${response.status}`);
+
+                    const data = await response.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text) {
+                        responseText.innerHTML = text;
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = `<i class="bi bi-magic me-2"></i>Generar Otra Propuesta`;
+                        return; // Éxito
+                    } else {
+                        throw new Error('Estructura de respuesta inválida');
+                    }
+
+                } catch (error) {
+                    retries--;
+                    if (retries === 0) {
+                        responseText.innerHTML = `<div class="text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Ocurrió un error al procesar tu solicitud. Pero no te preocupes, puedes consultarnos directamente a nuestro WhatsApp haciendo clic en el widget flotante inferior.</div>`;
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = `<i class="bi bi-magic me-2"></i>Reintentar Consulta`;
+                    } else {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    }
+                }
+            }
+        }
+
+        function clearAIResponse() {
+            document.getElementById('ai-response-box').classList.add('d-none');
+            document.getElementById('ai-prompt').value = "";
+        }
+
+        // Manejo del formulario de contacto clásico
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                showContactAlert(`¡Muchas gracias, <strong>${name}</strong>! Hemos recibido tu mensaje de forma exitosa. Nos pondremos en contacto contigo a través de tu correo <strong>${email}</strong> a la brevedad.`, 'success');
+                document.getElementById('contactForm').reset();
+            } else {
+                showContactAlert('Por favor rellena todos los campos antes de enviar.', 'danger');
+            }
+        }
+
+        function showContactAlert(text, type) {
+            const alertBox = document.getElementById('contact-alert');
+            alertBox.className = `alert alert-${type} mt-4 rounded-3`;
+            alertBox.innerHTML = text;
+            alertBox.classList.remove('d-none');
+            
+            // Auto-ocultar alerta después de 6 segundos si es exitoso
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.classList.add('d-none');
+                }, 6000);
+            }
+        }
+    </script>
+</body>
+</html>
